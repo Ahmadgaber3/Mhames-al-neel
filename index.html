@@ -93,7 +93,7 @@
             background: #24140a; 
             z-index: 9999;
             display: flex; justify-content: center; align-items: center;
-            transition: transform 0.5s ease-out;
+            transition: transform 0.45s ease-out;
         }
         
         .loader-content { text-align: center; padding: 20px; max-width: 90%; display: flex; flex-direction: column; align-items: center; }
@@ -120,9 +120,9 @@
         
         .loader-slogan { font-size: 1.15rem; font-weight: 800; color: var(--brand-accent); margin-top: 6px; }
         .loader-sub { font-size: 0.82rem; font-weight: 700; color: #e2d5c6; margin-top: 2px; }
-        .loader-counter { font-size: 1.05rem; font-weight: 800; color: #ffffff; margin-top: 10px; }
+        .loader-counter { font-size: 1.05rem; font-weight: 800; color: #ffffff; margin-top: 10px; font-variant-numeric: tabular-nums; }
         .loading-bar { width: 160px; height: 6px; background: rgba(255, 255, 255, 0.15); margin: 8px auto 0 auto; border-radius: 10px; overflow: hidden; }
-        .loading-bar span { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--brand-accent) 0%, #f3c87b 100%); border-radius: 10px; transition: width 0.2s ease; }
+        .loading-bar span { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--brand-accent) 0%, #f3c87b 100%); border-radius: 10px; transition: width 0.05s linear; }
         .splash-hidden { transform: translateY(-100%); pointer-events: none; }
 
         /* ================= نافذة نجاح الإضافة للسلة ================= */
@@ -383,6 +383,13 @@
             justify-content: center;
             position: relative;
             margin-bottom: 10px;
+        }
+
+        .cat-card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .cat-card-emoji {
@@ -1499,7 +1506,7 @@
 </head>
 <body>
 
-    <!-- شاشة التحميل -->
+    <!-- شاشة التحميل (تنتهي في 3 ثواني بالظبط) -->
     <div id="splash-screen">
         <div class="loader-content">
             <div class="loader-logo-final"></div>
@@ -1717,7 +1724,7 @@
             <input type="hidden" id="editItemId">
             <select id="newItemCategory" class="admin-select"></select>
             <input type="text" id="newItemName" class="admin-input" placeholder="اسم الصنف بالعربي">
-            <input type="text" id="newItemEn" class="admin-input" placeholder="الاسم بالإنجليزي (يُستخدم لاسم الصورة مثلاً: RAW ALMOND)">
+            <input type="text" id="newItemEn" class="admin-input" placeholder="الاسم بالإنجليزي (يُستخدم لاسم الصورة بشرطة _)">
             <input type="number" step="0.5" id="newItemPrice" class="admin-input" placeholder="السعر بالريال القطري">
             <input type="text" id="newItemDesc" class="admin-input" placeholder="وصف مختصر (اختياري)">
             <button class="adm-btn-primary" onclick="saveMenuItem()">حفظ ونشر الصنف لحظياً 💾</button>
@@ -1933,6 +1940,17 @@
             { name: "عسل وتمور", icon: "🍯" },
             { name: "مجففات وزبيب", icon: "🍇" }
         ];
+
+        const CATEGORY_IMAGES = {
+            "لب وبذور وفول": "SEEDS_AND_BEANS.jpg",
+            "مكسرات محمصة": "ROASTED_NUTS.jpg",
+            "مكسرات نية": "RAW_NUTS.jpg",
+            "حلويات ومقرمشات": "SWEETS_AND_CRISPS.jpg",
+            "قهوة وبن": "COFFEE.jpg",
+            "عطارة وبهارات": "SPICES_AND_HERBS.jpg",
+            "عسل وتمور": "HONEY_AND_DATES.jpg",
+            "مجففات وزبيب": "DRIED_FRUITS.jpg"
+        };
 
         const DEFAULT_MENU = [
             { id: 101, category: "لب وبذور وفول", name: "لب شمسي", en: "SUN FLOWER SEED", price: 28, desc: "لب شمسي محمص طازج" },
@@ -2172,11 +2190,11 @@
             return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
         }
 
-        // ================= نظام الصور بالإنجليزي =================
+        // ================= نظام الصور بالإنجليزي بشرطة سفلية =================
         function getBaseImageName(item) {
             const en = (item && item.en ? String(item.en).trim() : "");
             const ar = (item && item.name ? String(item.name).trim() : "");
-            return en || ar;
+            return (en || ar).replace(/\s+/g, '_');
         }
 
         function getItemImageSrc(item) {
@@ -2186,26 +2204,26 @@
 
         function handleItemImgError(imgEl, itemId) {
             const item = menuData.find(m => m.id === itemId);
-            const base = item ? getBaseImageName(item) : "";
-            const step = parseInt(imgEl.getAttribute('data-img-step') || '0');
+            const en = item && item.en ? String(item.en).trim() : "";
+            const ar = item && item.name ? String(item.name).trim() : "";
+            const raw = en || ar;
 
-            const candidates = base ? [
-                `${IMAGES_PATH}${base}.jpg`,
-                `${IMAGES_PATH}${base.replace(/\s+/g, '_')}.jpg`,
-                `${IMAGES_PATH}${base.replace(/\s+/g, '-')}.jpg`,
-                `${IMAGES_PATH}${base.toLowerCase().replace(/\s+/g, '_')}.jpg`,
-                `${IMAGES_PATH}${base.toLowerCase().replace(/\s+/g, '-')}.jpg`,
-                `${IMAGES_PATH}${base}.png`,
-                `${IMAGES_PATH}${base.replace(/\s+/g, '_')}.png`,
-                `${IMAGES_PATH}${base.toLowerCase().replace(/\s+/g, '_')}.png`
+            const candidates = raw ? [
+                `${IMAGES_PATH}${raw.replace(/\s+/g, '_')}.jpg`,
+                `${IMAGES_PATH}${raw}.jpg`,
+                `${IMAGES_PATH}${raw.replace(/\s+/g, '-')}.jpg`,
+                `${IMAGES_PATH}${raw.toLowerCase().replace(/\s+/g, '_')}.jpg`,
+                `${IMAGES_PATH}${raw.replace(/\s+/g, '_')}.png`,
+                `${IMAGES_PATH}${raw}.png`
             ] : [];
 
+            const step = parseInt(imgEl.getAttribute('data-img-step') || '1');
             if (step < candidates.length) {
                 imgEl.setAttribute('data-img-step', step + 1);
                 imgEl.src = candidates[step];
             } else {
                 imgEl.onerror = null;
-                imgEl.src = generateFallbackImg(item ? item.name : '', item ? item.category : '');
+                imgEl.src = generateFallbackImg(ar, item ? item.category : '');
             }
         }
 
@@ -2303,12 +2321,18 @@
                 const catName = cat.name;
                 const icon = cat.icon || "🥜";
                 const count = menuData.filter(i => i.category === catName).length;
+                const catImg = CATEGORY_IMAGES[catName] || "";
 
                 return `
                 <div class="category-card" onclick="openCategoryItems('${catName.replace(/'/g, "\\'")}')">
                     <div>
                         <div class="cat-card-img-box">
-                            <span class="cat-card-emoji">${icon}</span>
+                            ${catImg ? `
+                                <img src="${IMAGES_PATH}${catImg}" alt="${catName}" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <span class="cat-card-emoji" style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">${icon}</span>
+                            ` : `
+                                <span class="cat-card-emoji">${icon}</span>
+                            `}
                         </div>
                         <div class="cat-card-title">${catName}</div>
                         <div class="cat-card-count">${count} أصناف متوفرة</div>
@@ -2576,7 +2600,6 @@
             container.innerHTML = filtered.map(item => {
                 const itemKey = cleanKey(item.name);
                 const isOut = itemsStockStatus[itemKey] === 'out';
-                const fallback = generateFallbackImg(item.name, item.category);
                 const isEditing = adminQuickEditId === item.id;
 
                 return `
@@ -3002,26 +3025,30 @@
             initMenuAndSplash();
         });
 
+        // عداد شاشة التحميل ينتهي في 3 ثواني بالظبط
         function initMenuAndSplash() {
             const counterEl = document.getElementById('loadCounter');
             const progressEl = document.getElementById('loadProgress');
-            
-            let p = 0;
-            const interval = setInterval(() => {
-                p += 20;
-                if (p > 100) p = 100;
-                if(counterEl) counterEl.innerText = `${p}%`;
-                if(progressEl) progressEl.style.width = `${p}%`;
-                if(p >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        const splash = document.getElementById('splash-screen');
-                        if(splash) splash.classList.add('splash-hidden');
-                        document.getElementById('itemsView').style.display = 'none';
-                        document.getElementById('categoriesView').style.display = 'block';
-                    }, 250);
+            const startTime = Date.now();
+            const totalDuration = 3000; // 3000ms = 3 ثواني بالظبط
+
+            const timer = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                let p = Math.min(100, Math.floor((elapsed / totalDuration) * 100));
+                if (counterEl) counterEl.innerText = `${p}%`;
+                if (progressEl) progressEl.style.width = `${p}%`;
+
+                if (elapsed >= totalDuration) {
+                    clearInterval(timer);
+                    if (counterEl) counterEl.innerText = `100%`;
+                    if (progressEl) progressEl.style.width = `100%`;
+
+                    const splash = document.getElementById('splash-screen');
+                    if (splash) splash.classList.add('splash-hidden');
+                    document.getElementById('itemsView').style.display = 'none';
+                    document.getElementById('categoriesView').style.display = 'block';
                 }
-            }, 120);
+            }, 30);
         }
 
         function renderCategoryItems(cat) {
@@ -3124,7 +3151,6 @@
                 container.innerHTML = cart.map(item => {
                     const lineTotal = item.unitPrice * item.qty;
                     subtotal += lineTotal;
-                    const baseEn = (item.en || item.name || '').trim();
                     return `
                     <div class="cart-item-card">
                         <img src="${item.img}" class="cart-item-img" onerror="this.onerror=null; this.src='${item.fallback}';">
