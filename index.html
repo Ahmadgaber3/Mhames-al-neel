@@ -2423,7 +2423,7 @@
             return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
         }
 
-        // ================= نظام الصور بالإنجليزي بشرطة سفلية =================
+        // ================= نظام الصور الذكي =================
         function getBaseImageName(item) {
             const en = (item && item.en ? String(item.en).trim() : "");
             const ar = (item && item.name ? String(item.name).trim() : "");
@@ -2431,16 +2431,50 @@
         }
 
         function getItemImageSrc(item) {
+            if (!item) return `${IMAGES_PATH}default.jpg`;
+
+            const cat = (item.category || "").trim();
+            const name = (item.name || "").trim();
+            const en = (item.en || "").trim();
+
+            // 1. قسم قهوة وبن: صورة القسم لجميع الأصناف ما عدا "مغات مصري"
+            if (cat === "قهوة وبن") {
+                if (name === "مغات مصري" || en.toUpperCase() === "EGYPTIAN_MOGHAT") {
+                    return `${IMAGES_PATH}EGYPTIAN_MOGHAT.jpg`;
+                }
+                return `${IMAGES_PATH}${CATEGORY_IMAGES["قهوة وبن"]}`;
+            }
+
+            // 2. قسم عطارة وبهارات: صورة القسم لجميع الأصناف
+            if (cat === "عطارة وبهارات") {
+                return `${IMAGES_PATH}${CATEGORY_IMAGES["عطارة وبهارات"]}`;
+            }
+
+            // باقي الأقسام: صورة الصنف الخاصة به
             const base = getBaseImageName(item);
             return `${IMAGES_PATH}${base}.jpg`;
         }
 
         function handleItemImgError(imgEl, itemId) {
             const item = menuData.find(m => m.id === itemId);
-            const en = item && item.en ? String(item.en).trim() : "";
-            const ar = item && item.name ? String(item.name).trim() : "";
-            const raw = en || ar;
+            if (!item) {
+                imgEl.onerror = null;
+                imgEl.src = generateFallbackImg('', '');
+                return;
+            }
 
+            const cat = (item.category || "").trim();
+            const name = (item.name || "").trim();
+            const en = (item.en || "").trim();
+
+            // لو من قسم القهوة (غير المغات) أو العطارة والبهارات، ننتقل مباشرة للاحتياطي بدون تجربة صور فردية
+            if ((cat === "قهوة وبن" && name !== "مغات مصري") || cat === "عطارة وبهارات") {
+                imgEl.onerror = null;
+                imgEl.src = generateFallbackImg(name, cat);
+                return;
+            }
+
+            const raw = en || name;
             const candidates = raw ? [
                 `${IMAGES_PATH}${raw.replace(/\s+/g, '_')}.jpg`,
                 `${IMAGES_PATH}${raw}.jpg`,
@@ -2456,7 +2490,7 @@
                 imgEl.src = candidates[step];
             } else {
                 imgEl.onerror = null;
-                imgEl.src = generateFallbackImg(ar, item ? item.category : '');
+                imgEl.src = generateFallbackImg(name, cat);
             }
         }
 
