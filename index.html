@@ -554,12 +554,44 @@
             margin-top: 2px;
         }
 
+        /* أزرار اختيار الوزن للصنف بالكيلو */
+        .weight-pills-row {
+            display: flex;
+            gap: 4px;
+            margin: 5px 0 4px 0;
+            width: 100%;
+        }
+
+        .weight-pill {
+            flex: 1;
+            padding: 4px 2px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--desc-text);
+            font-size: 0.64rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .weight-pill.active {
+            background: var(--brand-brown);
+            color: #ffffff;
+            border-color: var(--brand-brown);
+        }
+        [data-theme="dark"] .weight-pill.active {
+            color: #1a1a1a;
+        }
+
         .price-row {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            gap: 4px;
+            gap: 6px;
             margin: 4px 0 8px 0;
+            flex-wrap: wrap;
         }
 
         .food-price { 
@@ -572,6 +604,18 @@
         }
         .price-num { font-weight: 900; }
         .price-txt { font-size: 0.7rem; font-weight: 800; color: var(--brand-accent); }
+
+        .unit-tag {
+            display: inline-block;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--desc-text);
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
 
         .add-btn { 
             background: var(--brand-brown); 
@@ -738,7 +782,7 @@
         .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; display: none; justify-content: center; align-items: flex-end; backdrop-filter: blur(4px); overscroll-behavior: contain; }
         .modal-content { background: var(--card-inner-bg); color: var(--main-text); width: 100%; max-width: 460px; padding: 14px 16px; border-radius: 18px 18px 0 0; max-height: 82dvh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.3); overscroll-behavior: contain; }
 
-        /* ================= صفحة إتمام الطلب (السلة) المنظمة ================= */
+        /* ================= صفحة إتمام الطلب (السلة) ================= */
         .cart-sheet { 
             padding: 0; 
             max-width: 480px; 
@@ -808,7 +852,7 @@
         .cart-item-card {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             padding: 8px;
             background: var(--input-bg);
             border: 1px solid var(--border-color);
@@ -817,8 +861,8 @@
         }
 
         .cart-item-img {
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             border-radius: 10px;
             object-fit: cover;
             background: var(--img-bg);
@@ -834,7 +878,7 @@
 
         .cart-item-name {
             font-weight: 900;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--main-text);
             display: block;
             white-space: nowrap;
@@ -846,25 +890,52 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             margin-top: 3px;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--desc-text);
         }
 
-        .cart-item-qty-badge {
-            background: var(--card-inner-bg);
+        .cart-item-unit-price {
+            font-size: 0.68rem;
+            color: var(--desc-text);
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .cart-qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             border: 1px solid var(--border-color);
-            border-radius: 999px;
-            padding: 1px 8px;
-            font-size: 0.7rem;
+            background: var(--card-inner-bg);
+            color: var(--main-text);
             font-weight: 900;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+        .cart-qty-btn:active { transform: scale(0.9); }
+
+        .cart-qty-val {
+            font-size: 0.8rem;
+            font-weight: 900;
+            min-width: 20px;
+            text-align: center;
             color: var(--main-text);
         }
 
         .cart-item-line-total {
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 900;
             color: var(--brand-brown);
             white-space: nowrap;
@@ -872,14 +943,14 @@
         }
 
         .cart-item-remove {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             border: none;
             background: #fee2e2;
             color: #b91c1c;
             font-weight: 900;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             cursor: pointer;
             flex-shrink: 0;
             display: flex;
@@ -935,29 +1006,11 @@
             display: block;
         }
 
-        .cart-section .order-type-container {
-            margin-bottom: 0;
-        }
-
-        .cart-section .order-type-title {
-            display: none;
-        }
-
-        .cart-section .user-fields {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .cart-section .user-fields input,
-        .cart-section .user-fields textarea {
-            margin-bottom: 0;
-        }
-
-        .cart-section .select-zone-trigger-btn {
-            margin-bottom: 0;
-            background: var(--card-inner-bg);
-        }
+        .cart-section .order-type-container { margin-bottom: 0; }
+        .cart-section .order-type-title { display: none; }
+        .cart-section .user-fields { display: flex; flex-direction: column; gap: 6px; }
+        .cart-section .user-fields input, .cart-section .user-fields textarea { margin-bottom: 0; }
+        .cart-section .select-zone-trigger-btn { margin-bottom: 0; background: var(--card-inner-bg); }
 
         .cart-submit-btn {
             background: var(--brand-brown);
@@ -985,9 +1038,7 @@
             gap: 6px;
         }
 
-        .cart-empty-icon {
-            font-size: 2.2rem;
-        }
+        .cart-empty-icon { font-size: 2.2rem; }
 
         .select-zone-trigger-btn {
             width: 100%;
@@ -1139,9 +1190,7 @@
             border-color: var(--brand-brown);
         }
 
-        .admin-dash-card.full-width {
-            grid-column: 1 / -1;
-        }
+        .admin-dash-card.full-width { grid-column: 1 / -1; }
 
         .admin-card-num {
             position: absolute;
@@ -1159,10 +1208,7 @@
             justify-content: center;
         }
 
-        .admin-card-num.num-green {
-            background: #22c55e;
-            color: #ffffff;
-        }
+        .admin-card-num.num-green { background: #22c55e; color: #ffffff; }
 
         .admin-card-circle {
             width: 52px;
@@ -1205,9 +1251,7 @@
             min-height: 100%;
         }
 
-        .admin-subpanel.active {
-            display: flex;
-        }
+        .admin-subpanel.active { display: flex; }
 
         .adm-sub-top {
             display: flex;
@@ -1430,13 +1474,13 @@
         .adm-price-line {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             margin-top: 4px;
             flex-wrap: wrap;
         }
 
         .adm-price {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 900;
             color: var(--main-text);
         }
@@ -1445,8 +1489,8 @@
             background: var(--input-bg);
             border: 1px solid var(--border-color);
             border-radius: 7px;
-            padding: 2px 8px;
-            font-size: 0.66rem;
+            padding: 2px 7px;
+            font-size: 0.64rem;
             font-weight: 800;
             cursor: pointer;
             color: var(--desc-text);
@@ -1476,11 +1520,7 @@
             width: 40px;
             height: 22px;
         }
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
+        .switch input { opacity: 0; width: 0; height: 0; }
         .slider {
             position: absolute;
             cursor: pointer;
@@ -1500,12 +1540,8 @@
             transition: .2s;
             border-radius: 50%;
         }
-        .switch input:checked + .slider {
-            background-color: #16a34a;
-        }
-        .switch input:checked + .slider:before {
-            transform: translateX(18px);
-        }
+        .switch input:checked + .slider { background-color: #16a34a; }
+        .switch input:checked + .slider:before { transform: translateX(18px); }
 
         .adm-quick-edit {
             background: var(--input-bg);
@@ -1531,7 +1567,7 @@
         }
 
         .adm-quick-current {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
             color: var(--main-text);
         }
@@ -1565,7 +1601,7 @@
         .adm-step-val {
             font-size: 16px;
             font-weight: 900;
-            width: 64px;
+            width: 60px;
             text-align: center;
             border: none;
             background: transparent;
@@ -1578,6 +1614,23 @@
         .adm-step-val::-webkit-inner-spin-button {
             -webkit-appearance: none;
             margin: 0;
+        }
+
+        .adm-quick-unit-select {
+            background: var(--card-inner-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--main-text);
+            outline: none;
+            margin-bottom: 0;
+            width: auto;
+            min-width: 115px;
+            text-align: center;
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         .adm-quick-actions {
@@ -1741,6 +1794,7 @@
             .brand-logo-large { width: 66px; height: 66px; }
             .brand-name-ar { font-size: 1.05rem; }
             .footer-phones-grid { grid-template-columns: 1fr; }
+            .weight-pill { font-size: 0.58rem; padding: 3px 1px; }
         }
     </style>
 </head>
@@ -1977,6 +2031,13 @@
             <input type="text" id="newItemName" class="admin-input" placeholder="اسم الصنف بالعربي">
             <input type="text" id="newItemEn" class="admin-input" placeholder="الاسم بالإنجليزي (يُستخدم لاسم الصورة بشرطة _)">
             <input type="number" step="0.5" id="newItemPrice" class="admin-input" placeholder="السعر بالريال القطري">
+            <select id="newItemUnit" class="admin-select">
+                <option value="بدون وحدة">الوحدة: بدون وحدة</option>
+                <option value="بالوحدة">الوحدة: بالوحدة</option>
+                <option value="كيلو">الوحدة: كيلو (يتيح للعميل نص وربع كيلو)</option>
+                <option value="نص كيلو">الوحدة: نص كيلو</option>
+                <option value="ربع كيلو">الوحدة: ربع كيلو</option>
+            </select>
             <input type="text" id="newItemDesc" class="admin-input" placeholder="وصف مختصر (اختياري)">
             <button class="adm-btn-primary" onclick="saveMenuItem()">حفظ ونشر الصنف لحظياً 💾</button>
         </div>
@@ -2065,7 +2126,7 @@
                 <div class="adm-sub-top">
                     <div class="adm-sub-titles">
                         <h3>لوحة تحكم المحمصة</h3>
-                        <span>إدارة الأصناف والأسعار</span>
+                        <span>إدارة الأصناف والأسعار والوحدات</span>
                     </div>
                     <button class="adm-back-circle" onclick="backToAdminDash()">→</button>
                 </div>
@@ -2203,155 +2264,161 @@
             "مجففات وزبيب": "DRIED_FRUITS.jpg"
         };
 
-        // تم حذف الـ 20 صنفاً الموجودة في ورقة قائمة الأسعار من القائمة
+        const UNIT_OPTIONS = ["بدون وحدة", "بالوحدة", "كيلو", "نص كيلو", "ربع كيلو"];
+
+        const WEIGHT_PORTIONS = {
+            full:    { code: "full",    label: "كيلو",     short: "1 كيلو",  factor: 1 },
+            half:    { code: "half",    label: "نص كيلو",  short: "نص كيلو", factor: 0.5 },
+            quarter: { code: "quarter", label: "ربع كيلو", short: "ربع كيلو", factor: 0.25 }
+        };
+
         const DEFAULT_MENU = [
-            { id: 106, category: "لب وبذور وفول", name: "لب اردني", en: "JORDANIAN SEED", price: 64, desc: "لب أردني محمص فاخر" },
-            { id: 108, category: "لب وبذور وفول", name: "لب شمام", en: "MELON SEED", price: 48, desc: "لب شمام محمص" },
-            { id: 109, category: "لب وبذور وفول", name: "لب مشكل", en: "MIXED SEED", price: 60, desc: "تشكيلة لب مشكل" },
-            { id: 110, category: "لب وبذور وفول", name: "لب يقطين ني", en: "PUMPKIN SEED", price: 48, desc: "لب يقطين ني" },
-            { id: 111, category: "لب وبذور وفول", name: "لب شمسي بدون ملح", en: "SUNFLOWER NO SALT", price: 28, desc: "لب شمسي بدون ملح" },
-            { id: 112, category: "لب وبذور وفول", name: "شمسي مقشر", en: "PEELED SUNFLOWER", price: 32, desc: "لب شمسي مقشر" },
-            { id: 115, category: "لب وبذور وفول", name: "فول سوداني بالقشرة", en: "PEANUTS WITH SHELL", price: 28, desc: "فول سوداني بالقشرة" },
-            { id: 116, category: "لب وبذور وفول", name: "فول سوداني بالجبنة", en: "PEANUTS CHEESE", price: 36, desc: "فول سوداني بنكهة الجبنة" },
-            { id: 117, category: "لب وبذور وفول", name: "فول سوداني بالذرة", en: "PEANUTS CORN", price: 36, desc: "فول سوداني بالذرة" },
-            { id: 118, category: "لب وبذور وفول", name: "فول سوداني شطة", en: "PEANUTS CHILI", price: 36, desc: "فول سوداني بالشطة" },
-            { id: 119, category: "لب وبذور وفول", name: "فول سوداني زنجر", en: "PEANUTS ZINGER", price: 36, desc: "فول سوداني زنجر" },
-            { id: 120, category: "لب وبذور وفول", name: "فول مصري", en: "EGYPTIAN BEANS", price: 10, desc: "فول مصري محمص" },
-            { id: 121, category: "لب وبذور وفول", name: "ترمس حلو", en: "SWEET LUPINI", price: 10, desc: "ترمس بلدي حلو" },
-            { id: 122, category: "لب وبذور وفول", name: "ترمس بلدي مر", en: "BITTER LUPINI", price: 10, desc: "ترمس بلدي مر" },
-            { id: 123, category: "لب وبذور وفول", name: "حمص بدون ملح", en: "CHICKPEAS NO SALT", price: 32, desc: "حمص محمص بدون ملح" },
-            { id: 124, category: "لب وبذور وفول", name: "حمص مملح", en: "CHICKPEAS SALT", price: 32, desc: "حمص محمص مملح" },
-            { id: 126, category: "لب وبذور وفول", name: "ذرة شطة", en: "CORN CHILI", price: 36, desc: "ذرة محمصة بالشطة" },
-            { id: 127, category: "لب وبذور وفول", name: "ذرة جبنة", en: "CORN CHEESE", price: 36, desc: "ذرة محمصة بالجبنة" },
-            { id: 128, category: "لب وبذور وفول", name: "ذرة باربكيو", en: "CORN BBQ", price: 36, desc: "ذرة محمصة باربكيو" },
-            { id: 129, category: "لب وبذور وفول", name: "بارلاء ملح", en: "BARLA SALT", price: 36, desc: "بارلاء مملح" },
-            { id: 130, category: "لب وبذور وفول", name: "بارلاء شطة", en: "BARLA CHILI", price: 36, desc: "بارلاء بالشطة" },
-            { id: 131, category: "لب وبذور وفول", name: "بارلاء سكر", en: "BARLA SUGAR", price: 36, desc: "بارلاء بالسكر" },
-            { id: 132, category: "لب وبذور وفول", name: "مكسرات يابانية مملحة", en: "JAPANESE NUTS SALT", price: 28, desc: "مكسرات يابانية مملحة" },
-            { id: 133, category: "لب وبذور وفول", name: "مكسرات يابانية سادة", en: "JAPANESE NUTS", price: 28, desc: "مكسرات يابانية سادة" },
+            { id: 106, category: "لب وبذور وفول", name: "لب اردني", en: "JORDANIAN SEED", price: 64, unit: "بالوحدة", desc: "لب أردني محمص فاخر" },
+            { id: 108, category: "لب وبذور وفول", name: "لب شمام", en: "MELON SEED", price: 48, unit: "بالوحدة", desc: "لب شمام محمص" },
+            { id: 109, category: "لب وبذور وفول", name: "لب مشكل", en: "MIXED SEED", price: 60, unit: "بالوحدة", desc: "تشكيلة لب مشكل" },
+            { id: 110, category: "لب وبذور وفول", name: "لب يقطين ني", en: "PUMPKIN SEED", price: 48, unit: "بالوحدة", desc: "لب يقطين ني" },
+            { id: 111, category: "لب وبذور وفول", name: "لب شمسي بدون ملح", en: "SUNFLOWER NO SALT", price: 28, unit: "بالوحدة", desc: "لب شمسي بدون ملح" },
+            { id: 112, category: "لب وبذور وفول", name: "شمسي مقشر", en: "PEELED SUNFLOWER", price: 32, unit: "بالوحدة", desc: "لب شمسي مقشر" },
+            { id: 115, category: "لب وبذور وفول", name: "فول سوداني بالقشرة", en: "PEANUTS WITH SHELL", price: 28, unit: "بالوحدة", desc: "فول سوداني بالقشرة" },
+            { id: 116, category: "لب وبذور وفول", name: "فول سوداني بالجبنة", en: "PEANUTS CHEESE", price: 36, unit: "بالوحدة", desc: "فول سوداني بنكهة الجبنة" },
+            { id: 117, category: "لب وبذور وفول", name: "فول سوداني بالذرة", en: "PEANUTS CORN", price: 36, unit: "بالوحدة", desc: "فول سوداني بالذرة" },
+            { id: 118, category: "لب وبذور وفول", name: "فول سوداني شطة", en: "PEANUTS CHILI", price: 36, unit: "بالوحدة", desc: "فول سوداني بالشطة" },
+            { id: 119, category: "لب وبذور وفول", name: "فول سوداني زنجر", en: "PEANUTS ZINGER", price: 36, unit: "بالوحدة", desc: "فول سوداني زنجر" },
+            { id: 120, category: "لب وبذور وفول", name: "فول مصري", en: "EGYPTIAN BEANS", price: 10, unit: "بالوحدة", desc: "فول مصري محمص" },
+            { id: 121, category: "لب وبذور وفول", name: "ترمس حلو", en: "SWEET LUPINI", price: 10, unit: "بالوحدة", desc: "ترمس بلدي حلو" },
+            { id: 122, category: "لب وبذور وفول", name: "ترمس بلدي مر", en: "BITTER LUPINI", price: 10, unit: "بالوحدة", desc: "ترمس بلدي مر" },
+            { id: 123, category: "لب وبذور وفول", name: "حمص بدون ملح", en: "CHICKPEAS NO SALT", price: 32, unit: "بالوحدة", desc: "حمص محمص بدون ملح" },
+            { id: 124, category: "لب وبذور وفول", name: "حمص مملح", en: "CHICKPEAS SALT", price: 32, unit: "بالوحدة", desc: "حمص محمص مملح" },
+            { id: 126, category: "لب وبذور وفول", name: "ذرة شطة", en: "CORN CHILI", price: 36, unit: "بالوحدة", desc: "ذرة محمصة بالشطة" },
+            { id: 127, category: "لب وبذور وفول", name: "ذرة جبنة", en: "CORN CHEESE", price: 36, unit: "بالوحدة", desc: "ذرة محمصة بالجبنة" },
+            { id: 128, category: "لب وبذور وفول", name: "ذرة باربكيو", en: "CORN BBQ", price: 36, unit: "بالوحدة", desc: "ذرة محمصة باربكيو" },
+            { id: 129, category: "لب وبذور وفول", name: "بارلاء ملح", en: "BARLA SALT", price: 36, unit: "بالوحدة", desc: "بارلاء مملح" },
+            { id: 130, category: "لب وبذور وفول", name: "بارلاء شطة", en: "BARLA CHILI", price: 36, unit: "بالوحدة", desc: "بارلاء بالشطة" },
+            { id: 131, category: "لب وبذور وفول", name: "بارلاء سكر", en: "BARLA SUGAR", price: 36, unit: "بالوحدة", desc: "بارلاء بالسكر" },
+            { id: 132, category: "لب وبذور وفول", name: "مكسرات يابانية مملحة", en: "JAPANESE NUTS SALT", price: 28, unit: "بالوحدة", desc: "مكسرات يابانية مملحة" },
+            { id: 133, category: "لب وبذور وفول", name: "مكسرات يابانية سادة", en: "JAPANESE NUTS", price: 28, unit: "بالوحدة", desc: "مكسرات يابانية سادة" },
 
-            { id: 201, category: "مكسرات محمصة", name: "كاجو مملح", en: "SALTED CASHEW", price: 90, desc: "كاجو محمص مملح" },
-            { id: 203, category: "مكسرات محمصة", name: "كاجو بقشرة", en: "CASHEW WITH SHELL", price: 80, desc: "كاجو محمص بقشرة" },
-            { id: 204, category: "مكسرات محمصة", name: "فستق حلبي ملح", en: "ALEPPO PISTACHIO SALT", price: 100, desc: "فستق حلبي محمص مملح" },
-            { id: 205, category: "مكسرات محمصة", name: "فستق حلبي ليمون", en: "ALEPPO PISTACHIO LEMON", price: 100, desc: "فستق حلبي محمص بالليمون" },
-            { id: 209, category: "مكسرات محمصة", name: "لوز مملح", en: "SALTED ALMOND", price: 68, desc: "لوز محمص مملح" },
-            { id: 211, category: "مكسرات محمصة", name: "بندق مملح", en: "SALTED HAZELNUT", price: 100, desc: "بندق محمص مملح" },
-            { id: 216, category: "مكسرات محمصة", name: "مكسرات مشكلة فاخرة", en: "PREMIUM MIXED NUTS", price: 100, desc: "تشكيلة مكسرات مشكلة فاخرة" },
-            { id: 217, category: "مكسرات محمصة", name: "مكاديميا", en: "MACADAMIA", price: 50, desc: "مكاديميا محمصة" },
-            { id: 218, category: "مكسرات محمصة", name: "مكسرات يابانية", en: "JAPANESE NUTS", price: 28, desc: "مكسرات يابانية مقرمشة" },
+            { id: 201, category: "مكسرات محمصة", name: "كاجو مملح", en: "SALTED CASHEW", price: 90, unit: "بالوحدة", desc: "كاجو محمص مملح" },
+            { id: 203, category: "مكسرات محمصة", name: "كاجو بقشرة", en: "CASHEW WITH SHELL", price: 80, unit: "بالوحدة", desc: "كاجو محمص بقشرة" },
+            { id: 204, category: "مكسرات محمصة", name: "فستق حلبي ملح", en: "ALEPPO PISTACHIO SALT", price: 100, unit: "بالوحدة", desc: "فستق حلبي محمص مملح" },
+            { id: 205, category: "مكسرات محمصة", name: "فستق حلبي ليمون", en: "ALEPPO PISTACHIO LEMON", price: 100, unit: "بالوحدة", desc: "فستق حلبي محمص بالليمون" },
+            { id: 209, category: "مكسرات محمصة", name: "لوز مملح", en: "SALTED ALMOND", price: 68, unit: "بالوحدة", desc: "لوز محمص مملح" },
+            { id: 211, category: "مكسرات محمصة", name: "بندق مملح", en: "SALTED HAZELNUT", price: 100, unit: "بالوحدة", desc: "بندق محمص مملح" },
+            { id: 216, category: "مكسرات محمصة", name: "مكسرات مشكلة فاخرة", en: "PREMIUM MIXED NUTS", price: 100, unit: "بالوحدة", desc: "تشكيلة مكسرات مشكلة فاخرة" },
+            { id: 217, category: "مكسرات محمصة", name: "مكاديميا", en: "MACADAMIA", price: 50, unit: "بالوحدة", desc: "مكاديميا محمصة" },
+            { id: 218, category: "مكسرات محمصة", name: "مكسرات يابانية", en: "JAPANESE NUTS", price: 28, unit: "بالوحدة", desc: "مكسرات يابانية مقرمشة" },
 
-            { id: 301, category: "مكسرات نية", name: "كاجو ني", en: "RAW CASHEW", price: 76, desc: "كاجو ني درجة أولى" },
-            { id: 302, category: "مكسرات نية", name: "كاجو بالقشر", en: "RAW CASHEW SHELL", price: 80, desc: "كاجو ني بالقشر" },
-            { id: 303, category: "مكسرات نية", name: "كاجو حبه صغيره", en: "SMALL CASHEW", price: 45, desc: "كاجو ني حبة صغيرة" },
-            { id: 304, category: "مكسرات نية", name: "لوز ني", en: "RAW ALMOND", price: 64, desc: "لوز ني" },
-            { id: 305, category: "مكسرات نية", name: "فستق حلبي ني", en: "RAW ALEPPO PISTACHIO", price: 80, desc: "فستق حلبي ني" },
-            { id: 306, category: "مكسرات نية", name: "فستق مقشر ني", en: "RAW PEELED PISTACHIO", price: 130, desc: "فستق مقشر ني" },
-            { id: 307, category: "مكسرات نية", name: "بيكان ني", en: "RAW PECAN", price: 90, desc: "بيكان ني فاخر" },
-            { id: 308, category: "مكسرات نية", name: "بيكان مقشر", en: "PEELED PECAN", price: 80, desc: "بيكان مقشر" },
-            { id: 309, category: "مكسرات نية", name: "بندق ني", en: "RAW HAZELNUT", price: 100, desc: "بندق ني" },
-            { id: 310, category: "مكسرات نية", name: "جوز عين الجمل", en: "RAW WALNUT", price: 90, desc: "جوز عين الجمل ني" },
-            { id: 311, category: "مكسرات نية", name: "جوز عين الجمل امريكي", en: "AMERICAN WALNUT", price: 60, desc: "جوز عين الجمل أمريكي" },
-            { id: 312, category: "مكسرات نية", name: "جوز بالقشر", en: "WALNUT WITH SHELL", price: 40, desc: "جوز بالقشر" },
-            { id: 313, category: "مكسرات نية", name: "مكسرات مشكلة نيه", en: "RAW MIXED NUTS", price: 76, desc: "تشكيلة مكسرات مشكلة نيه" },
+            { id: 301, category: "مكسرات نية", name: "كاجو ني", en: "RAW CASHEW", price: 76, unit: "بالوحدة", desc: "كاجو ني درجة أولى" },
+            { id: 302, category: "مكسرات نية", name: "كاجو بالقشر", en: "RAW CASHEW SHELL", price: 80, unit: "بالوحدة", desc: "كاجو ني بالقشر" },
+            { id: 303, category: "مكسرات نية", name: "كاجو حبه صغيره", en: "SMALL CASHEW", price: 45, unit: "بالوحدة", desc: "كاجو ني حبة صغيرة" },
+            { id: 304, category: "مكسرات نية", name: "لوز ني", en: "RAW ALMOND", price: 64, unit: "بالوحدة", desc: "لوز ني" },
+            { id: 305, category: "مكسرات نية", name: "فستق حلبي ني", en: "RAW ALEPPO PISTACHIO", price: 80, unit: "بالوحدة", desc: "فستق حلبي ني" },
+            { id: 306, category: "مكسرات نية", name: "فستق مقشر ني", en: "RAW PEELED PISTACHIO", price: 130, unit: "بالوحدة", desc: "فستق مقشر ني" },
+            { id: 307, category: "مكسرات نية", name: "بيكان ني", en: "RAW PECAN", price: 90, unit: "بالوحدة", desc: "بيكان ني فاخر" },
+            { id: 308, category: "مكسرات نية", name: "بيكان مقشر", en: "PEELED PECAN", price: 80, unit: "بالوحدة", desc: "بيكان مقشر" },
+            { id: 309, category: "مكسرات نية", name: "بندق ني", en: "RAW HAZELNUT", price: 100, unit: "بالوحدة", desc: "بندق ني" },
+            { id: 310, category: "مكسرات نية", name: "جوز عين الجمل", en: "RAW WALNUT", price: 90, unit: "بالوحدة", desc: "جوز عين الجمل ني" },
+            { id: 311, category: "مكسرات نية", name: "جوز عين الجمل امريكي", en: "AMERICAN WALNUT", price: 60, unit: "بالوحدة", desc: "جوز عين الجمل أمريكي" },
+            { id: 312, category: "مكسرات نية", name: "جوز بالقشر", en: "WALNUT WITH SHELL", price: 40, unit: "بالوحدة", desc: "جوز بالقشر" },
+            { id: 313, category: "مكسرات نية", name: "مكسرات مشكلة نيه", en: "RAW MIXED NUTS", price: 76, unit: "بالوحدة", desc: "تشكيلة مكسرات مشكلة نيه" },
 
-            { id: 401, category: "حلويات ومقرمشات", name: "عسليه سادة", en: "PLAIN HONEY PASTRY", price: 15, desc: "حلوى عسلية سادة" },
-            { id: 402, category: "حلويات ومقرمشات", name: "عسليه سمسم", en: "SESAME HONEY PASTRY", price: 15, desc: "حلوى عسلية بالسمسم" },
-            { id: 403, category: "حلويات ومقرمشات", name: "لبان سماره صغيره", en: "SMALL LABAN SAMARA", price: 13, desc: "لبان سمارة حجم صغير" },
-            { id: 404, category: "حلويات ومقرمشات", name: "لبان سمارة كبيره", en: "LARGE LABAN SAMARA", price: 15, desc: "لبان سمارة حجم كبير" },
-            { id: 405, category: "حلويات ومقرمشات", name: "حلويات مشكلة 1000 جرام", en: "MIXED SWEETS 1KG", price: 28, desc: "حلويات مشكلة 1000 جرام" },
-            { id: 406, category: "حلويات ومقرمشات", name: "قرص فولية", en: "FOULIA DISC", price: 3, desc: "قرص فولية" },
-            { id: 407, category: "حلويات ومقرمشات", name: "قرص سمسمية", en: "SESAME DISC", price: 3, desc: "قرص سمسمية" },
-            { id: 408, category: "حلويات ومقرمشات", name: "قرص حمصية", en: "CHICKPEA DISC", price: 3, desc: "قرص حمصية" },
-            { id: 409, category: "حلويات ومقرمشات", name: "قرص حمص حلاوة", en: "HALVA CHICKPEA DISC", price: 5, desc: "قرص حمص حلاوة" },
-            { id: 410, category: "حلويات ومقرمشات", name: "سحلب مصري", en: "EGYPTIAN SAHLAB", price: 72, desc: "سحلب مصري فاخر" },
-            { id: 411, category: "حلويات ومقرمشات", name: "حمص بالسكر 300 جرام", en: "SUGAR CHICKPEAS 300G", price: 10, desc: "حمص بالسكر 300 جرام" },
-            { id: 412, category: "حلويات ومقرمشات", name: "فول بالسكر 300 جرام", en: "SUGAR PEANUTS 300G", price: 10, desc: "فول بالسكر 300 جرام" },
-            { id: 413, category: "حلويات ومقرمشات", name: "فول بالسمسم 280 جرام", en: "SESAME PEANUTS 280G", price: 10, desc: "فول بالسمسم 280 جرام" },
-            { id: 414, category: "حلويات ومقرمشات", name: "راحة ملين تركي 40", en: "TURKISH MALBAN 40", price: 40, desc: "راحة ملين تركي 40" },
-            { id: 415, category: "حلويات ومقرمشات", name: "راحة ملين مصري", en: "EGYPTIAN MALBAN", price: 36, desc: "راحة ملين مصري" },
-            { id: 416, category: "حلويات ومقرمشات", name: "ملين سادة", en: "PLAIN MALBAN", price: 20, desc: "ملين سادة" },
-            { id: 417, category: "حلويات ومقرمشات", name: "ملين مسحاب 150 جرام", en: "MASHAB MALBAN 150G", price: 6, desc: "ملين مسحاب 150 جرام" },
-            { id: 418, category: "حلويات ومقرمشات", name: "علبة حلاوة المولد 29 ق", en: "MAWLED HALVA BOX 29", price: 105, desc: "علبة حلاوة المولد 29 ق" },
-            { id: 419, category: "حلويات ومقرمشات", name: "علبة حلاوة المولد 36 ق", en: "MAWLED HALVA BOX 36", price: 130, desc: "علبة حلاوة المولد 36 ق" },
-            { id: 420, category: "حلويات ومقرمشات", name: "فراولة مفرومة", en: "MINCED STRAWBERRY", price: 14, desc: "فراولة مفرومة" },
-            { id: 421, category: "حلويات ومقرمشات", name: "مانجو مفرومة", en: "MINCED MANGO", price: 14, desc: "مانجو مفرومة" },
-            { id: 422, category: "حلويات ومقرمشات", name: "مقرمشات 28", en: "CRISPY 28", price: 28, desc: "مقرمشات" },
-            { id: 423, category: "حلويات ومقرمشات", name: "كستناء عضوي", en: "ORGANIC CHESTNUT", price: 15, desc: "كستناء عضوي" },
+            { id: 401, category: "حلويات ومقرمشات", name: "عسليه سادة", en: "PLAIN HONEY PASTRY", price: 15, unit: "بالوحدة", desc: "حلوى عسلية سادة" },
+            { id: 402, category: "حلويات ومقرمشات", name: "عسليه سمسم", en: "SESAME HONEY PASTRY", price: 15, unit: "بالوحدة", desc: "حلوى عسلية بالسمسم" },
+            { id: 403, category: "حلويات ومقرمشات", name: "لبان سماره صغيره", en: "SMALL LABAN SAMARA", price: 13, unit: "بالوحدة", desc: "لبان سمارة حجم صغير" },
+            { id: 404, category: "حلويات ومقرمشات", name: "لبان سمارة كبيره", en: "LARGE LABAN SAMARA", price: 15, unit: "بالوحدة", desc: "لبان سمارة حجم كبير" },
+            { id: 405, category: "حلويات ومقرمشات", name: "حلويات مشكلة 1000 جرام", en: "MIXED SWEETS 1KG", price: 28, unit: "بالوحدة", desc: "حلويات مشكلة 1000 جرام" },
+            { id: 406, category: "حلويات ومقرمشات", name: "قرص فولية", en: "FOULIA DISC", price: 3, unit: "بالوحدة", desc: "قرص فولية" },
+            { id: 407, category: "حلويات ومقرمشات", name: "قرص سمسمية", en: "SESAME DISC", price: 3, unit: "بالوحدة", desc: "قرص سمسمية" },
+            { id: 408, category: "حلويات ومقرمشات", name: "قرص حمصية", en: "CHICKPEA DISC", price: 3, unit: "بالوحدة", desc: "قرص حمصية" },
+            { id: 409, category: "حلويات ومقرمشات", name: "قرص حمص حلاوة", en: "HALVA CHICKPEA DISC", price: 5, unit: "بالوحدة", desc: "قرص حمص حلاوة" },
+            { id: 410, category: "حلويات ومقرمشات", name: "سحلب مصري", en: "EGYPTIAN SAHLAB", price: 72, unit: "بالوحدة", desc: "سحلب مصري فاخر" },
+            { id: 411, category: "حلويات ومقرمشات", name: "حمص بالسكر 300 جرام", en: "SUGAR CHICKPEAS 300G", price: 10, unit: "بالوحدة", desc: "حمص بالسكر 300 جرام" },
+            { id: 412, category: "حلويات ومقرمشات", name: "فول بالسكر 300 جرام", en: "SUGAR PEANUTS 300G", price: 10, unit: "بالوحدة", desc: "فول بالسكر 300 جرام" },
+            { id: 413, category: "حلويات ومقرمشات", name: "فول بالسمسم 280 جرام", en: "SESAME PEANUTS 280G", price: 10, unit: "بالوحدة", desc: "فول بالسمسم 280 جرام" },
+            { id: 414, category: "حلويات ومقرمشات", name: "راحة ملين تركي 40", en: "TURKISH MALBAN 40", price: 40, unit: "بالوحدة", desc: "راحة ملين تركي 40" },
+            { id: 415, category: "حلويات ومقرمشات", name: "راحة ملين مصري", en: "EGYPTIAN MALBAN", price: 36, unit: "بالوحدة", desc: "راحة ملين مصري" },
+            { id: 416, category: "حلويات ومقرمشات", name: "ملين سادة", en: "PLAIN MALBAN", price: 20, unit: "بالوحدة", desc: "ملين سادة" },
+            { id: 417, category: "حلويات ومقرمشات", name: "ملين مسحاب 150 جرام", en: "MASHAB MALBAN 150G", price: 6, unit: "بالوحدة", desc: "ملين مسحاب 150 جرام" },
+            { id: 418, category: "حلويات ومقرمشات", name: "علبة حلاوة المولد 29 ق", en: "MAWLED HALVA BOX 29", price: 105, unit: "بالوحدة", desc: "علبة حلاوة المولد 29 ق" },
+            { id: 419, category: "حلويات ومقرمشات", name: "علبة حلاوة المولد 36 ق", en: "MAWLED HALVA BOX 36", price: 130, unit: "بالوحدة", desc: "علبة حلاوة المولد 36 ق" },
+            { id: 420, category: "حلويات ومقرمشات", name: "فراولة مفرومة", en: "MINCED STRAWBERRY", price: 14, unit: "بالوحدة", desc: "فراولة مفرومة" },
+            { id: 421, category: "حلويات ومقرمشات", name: "مانجو مفرومة", en: "MINCED MANGO", price: 14, unit: "بالوحدة", desc: "مانجو مفرومة" },
+            { id: 422, category: "حلويات ومقرمشات", name: "مقرمشات 28", en: "CRISPY 28", price: 28, unit: "بالوحدة", desc: "مقرمشات" },
+            { id: 423, category: "حلويات ومقرمشات", name: "كستناء عضوي", en: "ORGANIC CHESTNUT", price: 15, unit: "بالوحدة", desc: "كستناء عضوي" },
 
-            { id: 501, category: "قهوة وبن", name: "قهوة تركي فاتح", en: "TURKISH COFFEE LIGHT", price: 72, desc: "قهوة تركي محمصة فاتح" },
-            { id: 502, category: "قهوة وبن", name: "قهوة تركي وسط", en: "TURKISH COFFEE MEDIUM", price: 72, desc: "قهوة تركي وسط" },
-            { id: 503, category: "قهوة وبن", name: "قهوة تركي داكنة", en: "TURKISH COFFEE DARK", price: 72, desc: "قهوة تركي داكنة" },
-            { id: 504, category: "قهوة وبن", name: "قهوة عربي محوجة", en: "ARABIC COFFEE SPICED", price: 60, desc: "قهوة عربي محوجة" },
-            { id: 505, category: "قهوة وبن", name: "قهوة عربية سادة", en: "ARABIC COFFEE PLAIN", price: 60, desc: "قهوة عربية سادة" },
-            { id: 506, category: "قهوة وبن", name: "قهوة فرنسية بالبندق", en: "FRENCH HAZELNUT COFFEE", price: 60, desc: "قهوة فرنسية بنكهة البندق" },
-            { id: 507, category: "قهوة وبن", name: "قهوة هرري حبشي", en: "HARRAR COFFEE", price: 35, desc: "قهوة هرري حبشي" },
-            { id: 508, category: "قهوة وبن", name: "قهوة حبشية", en: "HABASHI COFFEE", price: 35, desc: "قهوة حبشية" },
-            { id: 509, category: "قهوة وبن", name: "مغات مصري", en: "EGYPTIAN MOGHAT", price: 120, desc: "مغات مصري فاخر" },
-            { id: 510, category: "قهوة وبن", name: "بن كولومبي", en: "COLOMBIAN COFFEE", price: 65, desc: "بن كولومبي فاخر" },
+            { id: 501, category: "قهوة وبن", name: "قهوة تركي فاتح", en: "TURKISH COFFEE LIGHT", price: 72, unit: "بالوحدة", desc: "قهوة تركي محمصة فاتح" },
+            { id: 502, category: "قهوة وبن", name: "قهوة تركي وسط", en: "TURKISH COFFEE MEDIUM", price: 72, unit: "بالوحدة", desc: "قهوة تركي وسط" },
+            { id: 503, category: "قهوة وبن", name: "قهوة تركي داكنة", en: "TURKISH COFFEE DARK", price: 72, unit: "بالوحدة", desc: "قهوة تركي داكنة" },
+            { id: 504, category: "قهوة وبن", name: "قهوة عربي محوجة", en: "ARABIC COFFEE SPICED", price: 60, unit: "بالوحدة", desc: "قهوة عربي محوجة" },
+            { id: 505, category: "قهوة وبن", name: "قهوة عربية سادة", en: "ARABIC COFFEE PLAIN", price: 60, unit: "بالوحدة", desc: "قهوة عربية سادة" },
+            { id: 506, category: "قهوة وبن", name: "قهوة فرنسية بالبندق", en: "FRENCH HAZELNUT COFFEE", price: 60, unit: "بالوحدة", desc: "قهوة فرنسية بنكهة البندق" },
+            { id: 507, category: "قهوة وبن", name: "قهوة هرري حبشي", en: "HARRAR COFFEE", price: 35, unit: "بالوحدة", desc: "قهوة هرري حبشي" },
+            { id: 508, category: "قهوة وبن", name: "قهوة حبشية", en: "HABASHI COFFEE", price: 35, unit: "بالوحدة", desc: "قهوة حبشية" },
+            { id: 509, category: "قهوة وبن", name: "مغات مصري", en: "EGYPTIAN MOGHAT", price: 120, unit: "بالوحدة", desc: "مغات مصري فاخر" },
+            { id: 510, category: "قهوة وبن", name: "بن كولومبي", en: "COLOMBIAN COFFEE", price: 65, unit: "بالوحدة", desc: "بن كولومبي فاخر" },
 
-            { id: 601, category: "عطارة وبهارات", name: "كركدي 500 جرام", en: "HIBISCUS 500G", price: 18, desc: "كركدي 500 جرام" },
-            { id: 602, category: "عطارة وبهارات", name: "كركدي زهرة", en: "HIBISCUS FLOWER", price: 40, desc: "كركدي زهرة" },
-            { id: 603, category: "عطارة وبهارات", name: "كركديه", en: "HIBISCUS", price: 36, desc: "كركديه فاخر" },
-            { id: 604, category: "عطارة وبهارات", name: "قرنفل", en: "CLOVES", price: 70, desc: "قرنفل صحيح" },
-            { id: 605, category: "عطارة وبهارات", name: "هيل 140", en: "CARDAMOM 140", price: 160, desc: "هيل 140 جرام" },
-            { id: 606, category: "عطارة وبهارات", name: "هيل 180", en: "CARDAMOM 180", price: 180, desc: "هيل 180 جرام" },
-            { id: 607, category: "عطارة وبهارات", name: "هيل أمريكي جامبو", en: "AMERICAN CARDAMOM JUMBO", price: 200, desc: "هيل أمريكي جامبو" },
-            { id: 608, category: "عطارة وبهارات", name: "هيل أمريكي", en: "AMERICAN CARDAMOM", price: 160, desc: "هيل أمريكي" },
-            { id: 609, category: "عطارة وبهارات", name: "زعفران سوبر نيكي 250 جرام", en: "SAFFRON SUPER 250G", price: 2200, desc: "زعفران سوبر نيكي 250 جرام" },
-            { id: 610, category: "عطارة وبهارات", name: "زعفران إيراني 4 جرام", en: "IRANIAN SAFFRON 4G", price: 50, desc: "زعفران إيراني 4 جرام" },
-            { id: 611, category: "عطارة وبهارات", name: "زعفران سوبر نيكي 30 جرام", en: "SAFFRON SUPER 30G", price: 220, desc: "زعفران سوبر نيكي 30 جرام" },
-            { id: 612, category: "عطارة وبهارات", name: "زعفران نيكي إيراني 30 جرام", en: "IRANIAN SAFFRON 30G", price: 190, desc: "زعفران نيكي إيراني 30 جرام" },
-            { id: 613, category: "عطارة وبهارات", name: "صمغ عربي", en: "ARABIC GUM", price: 48, desc: "صمغ عربي أصلي" },
-            { id: 614, category: "عطارة وبهارات", name: "لبان دكر / مر", en: "LUBAN", price: 70, desc: "لبان دكر / مر" },
-            { id: 615, category: "عطارة وبهارات", name: "كمون", en: "CUMIN", price: 40, desc: "كمون مطحون/حب" },
-            { id: 616, category: "عطارة وبهارات", name: "زيت سمسم", en: "SESAME OIL", price: 15, desc: "زيت سمسم أصلي" },
-            { id: 617, category: "عطارة وبهارات", name: "زيت سمسم 225 مل", en: "SESAME OIL 225ML", price: 8, desc: "زيت سمسم 225 مل" },
-            { id: 618, category: "عطارة وبهارات", name: "كيس ملبس", en: "MALBAS BAG", price: 5, desc: "كيس ملبس" },
-            { id: 619, category: "عطارة وبهارات", name: "فريكه", en: "FREEKEH", price: 16, desc: "فريكه" },
-            { id: 620, category: "عطارة وبهارات", name: "قمر الدين 400غ", en: "QAMAR ALDIN 400G", price: 5, desc: "قمر الدين 400 جرام" },
-            { id: 621, category: "عطارة وبهارات", name: "قمر الدين إيناس", en: "QAMAR ALDIN ENAS", price: 4, desc: "قمر الدين إيناس" },
-            { id: 622, category: "عطارة وبهارات", name: "قمر الدين طيبه", en: "QAMAR ALDIN TAYBA", price: 5, desc: "قمر الدين طيبه" },
-            { id: 623, category: "عطارة وبهارات", name: "شاي زعفران", en: "SAFFRON TEA", price: 25, desc: "شاي زعفران" },
-            { id: 624, category: "عطارة وبهارات", name: "تمر هندي 500 جرام", en: "TAMARIND 500G", price: 15, desc: "تمر هندي 500 جرام" },
-            { id: 625, category: "عطارة وبهارات", name: "تمر هندي 500 جرام (صغير)", en: "TAMARIND 500G SMALL", price: 9, desc: "تمر هندي 500 جرام" },
-            { id: 626, category: "عطارة وبهارات", name: "تمر هندي 1000 جرام", en: "TAMARIND 1000G", price: 18, desc: "تمر هندي 1000 جرام" },
+            { id: 601, category: "عطارة وبهارات", name: "كركدي 500 جرام", en: "HIBISCUS 500G", price: 18, unit: "بالوحدة", desc: "كركدي 500 جرام" },
+            { id: 602, category: "عطارة وبهارات", name: "كركدي زهرة", en: "HIBISCUS FLOWER", price: 40, unit: "بالوحدة", desc: "كركدي زهرة" },
+            { id: 603, category: "عطارة وبهارات", name: "كركديه", en: "HIBISCUS", price: 36, unit: "بالوحدة", desc: "كركديه فاخر" },
+            { id: 604, category: "عطارة وبهارات", name: "قرنفل", en: "CLOVES", price: 70, unit: "بالوحدة", desc: "قرنفل صحيح" },
+            { id: 605, category: "عطارة وبهارات", name: "هيل 140", en: "CARDAMOM 140", price: 160, unit: "بالوحدة", desc: "هيل 140 جرام" },
+            { id: 606, category: "عطارة وبهارات", name: "هيل 180", en: "CARDAMOM 180", price: 180, unit: "بالوحدة", desc: "هيل 180 جرام" },
+            { id: 607, category: "عطارة وبهارات", name: "هيل أمريكي جامبو", en: "AMERICAN CARDAMOM JUMBO", price: 200, unit: "بالوحدة", desc: "هيل أمريكي جامبو" },
+            { id: 608, category: "عطارة وبهارات", name: "هيل أمريكي", en: "AMERICAN CARDAMOM", price: 160, unit: "بالوحدة", desc: "هيل أمريكي" },
+            { id: 609, category: "عطارة وبهارات", name: "زعفران سوبر نيكي 250 جرام", en: "SAFFRON SUPER 250G", price: 2200, unit: "بالوحدة", desc: "زعفران سوبر نيكي 250 جرام" },
+            { id: 610, category: "عطارة وبهارات", name: "زعفران إيراني 4 جرام", en: "IRANIAN SAFFRON 4G", price: 50, unit: "بالوحدة", desc: "زعفران إيراني 4 جرام" },
+            { id: 611, category: "عطارة وبهارات", name: "زعفران سوبر نيكي 30 جرام", en: "SAFFRON SUPER 30G", price: 220, unit: "بالوحدة", desc: "زعفران سوبر نيكي 30 جرام" },
+            { id: 612, category: "عطارة وبهارات", name: "زعفران نيكي إيراني 30 جرام", en: "IRANIAN SAFFRON 30G", price: 190, unit: "بالوحدة", desc: "زعفران نيكي إيراني 30 جرام" },
+            { id: 613, category: "عطارة وبهارات", name: "صمغ عربي", en: "ARABIC GUM", price: 48, unit: "بالوحدة", desc: "صمغ عربي أصلي" },
+            { id: 614, category: "عطارة وبهارات", name: "لبان دكر / مر", en: "LUBAN", price: 70, unit: "بالوحدة", desc: "لبان دكر / مر" },
+            { id: 615, category: "عطارة وبهارات", name: "كمون", en: "CUMIN", price: 40, unit: "بالوحدة", desc: "كمون مطحون/حب" },
+            { id: 616, category: "عطارة وبهارات", name: "زيت سمسم", en: "SESAME OIL", price: 15, unit: "بالوحدة", desc: "زيت سمسم أصلي" },
+            { id: 617, category: "عطارة وبهارات", name: "زيت سمسم 225 مل", en: "SESAME OIL 225ML", price: 8, unit: "بالوحدة", desc: "زيت سمسم 225 مل" },
+            { id: 618, category: "عطارة وبهارات", name: "كيس ملبس", en: "MALBAS BAG", price: 5, unit: "بالوحدة", desc: "كيس ملبس" },
+            { id: 619, category: "عطارة وبهارات", name: "فريكه", en: "FREEKEH", price: 16, unit: "بالوحدة", desc: "فريكه" },
+            { id: 620, category: "عطارة وبهارات", name: "قمر الدين 400غ", en: "QAMAR ALDIN 400G", price: 5, unit: "بالوحدة", desc: "قمر الدين 400 جرام" },
+            { id: 621, category: "عطارة وبهارات", name: "قمر الدين إيناس", en: "QAMAR ALDIN ENAS", price: 4, unit: "بالوحدة", desc: "قمر الدين إيناس" },
+            { id: 622, category: "عطارة وبهارات", name: "قمر الدين طيبه", en: "QAMAR ALDIN TAYBA", price: 5, unit: "بالوحدة", desc: "قمر الدين طيبه" },
+            { id: 623, category: "عطارة وبهارات", name: "شاي زعفران", en: "SAFFRON TEA", price: 25, unit: "بالوحدة", desc: "شاي زعفران" },
+            { id: 624, category: "عطارة وبهارات", name: "تمر هندي 500 جرام", en: "TAMARIND 500G", price: 15, unit: "بالوحدة", desc: "تمر هندي 500 جرام" },
+            { id: 625, category: "عطارة وبهارات", name: "تمر هندي 500 جرام (صغير)", en: "TAMARIND 500G SMALL", price: 9, unit: "بالوحدة", desc: "تمر هندي 500 جرام" },
+            { id: 626, category: "عطارة وبهارات", name: "تمر هندي 1000 جرام", en: "TAMARIND 1000G", price: 18, unit: "بالوحدة", desc: "تمر هندي 1000 جرام" },
 
-            { id: 701, category: "عسل وتمور", name: "عسل أسود مصري 800غ", en: "EGYPTIAN BLACK HONEY 800G", price: 12, desc: "عسل أسود مصري 800 جرام" },
-            { id: 702, category: "عسل وتمور", name: "عسل اسود صغير 350مل", en: "SMALL BLACK HONEY 350ML", price: 6, desc: "عسل أسود صغير 350 مل" },
-            { id: 703, category: "عسل وتمور", name: "عسل سدر يمني 500 جرام", en: "YEMENI SIDR HONEY 500G", price: 100, desc: "عسل سدر يمني 500 جرام" },
-            { id: 704, category: "عسل وتمور", name: "عسل امتنان 950 جرام", en: "EMTENAN HONEY 950G", price: 44, desc: "عسل امتنان 950 جرام" },
-            { id: 705, category: "عسل وتمور", name: "عسل تركي 450 جرام", en: "TURKISH HONEY 450G", price: 80, desc: "عسل تركي 450 جرام" },
-            { id: 706, category: "عسل وتمور", name: "عسل يمني عصيمي 500 جرام", en: "YEMENI ASIMI HONEY 500G", price: 125, desc: "عسل يمني عصيمي 500 جرام" },
-            { id: 707, category: "عسل وتمور", name: "عسل يمني دوعني 500 جرام", en: "YEMENI DOANI HONEY 500G", price: 125, desc: "عسل يمني دوعني 500 جرام" },
-            { id: 708, category: "عسل وتمور", name: "بلح بركاوي", en: "BARAKAWI DATES", price: 20, desc: "بلح بركاوي" },
-            { id: 709, category: "عسل وتمور", name: "بلح قنديلة", en: "QANDILA DATES", price: 20, desc: "بلح قنديلة" },
-            { id: 710, category: "عسل وتمور", name: "بلح ناشف", en: "DRY DATES", price: 15, desc: "بلح ناشف" },
-            { id: 711, category: "عسل وتمور", name: "دكوة سودانية", en: "SUDANESE DAKWA", price: 15, desc: "دكوة سودانية" },
-            { id: 712, category: "عسل وتمور", name: "زبدة الكاجو 280 جرام", en: "CASHEW BUTTER 280G", price: 20, desc: "زبدة الكاجو 280 جرام" },
-            { id: 713, category: "عسل وتمور", name: "سوسا", en: "SOUSA", price: 48, desc: "سوسا" },
-            { id: 714, category: "عسل وتمور", name: "دوم", en: "DOUM", price: 48, desc: "دوم" },
+            { id: 701, category: "عسل وتمور", name: "عسل أسود مصري 800غ", en: "EGYPTIAN BLACK HONEY 800G", price: 12, unit: "بالوحدة", desc: "عسل أسود مصري 800 جرام" },
+            { id: 702, category: "عسل وتمور", name: "عسل اسود صغير 350مل", en: "SMALL BLACK HONEY 350ML", price: 6, unit: "بالوحدة", desc: "عسل أسود صغير 350 مل" },
+            { id: 703, category: "عسل وتمور", name: "عسل سدر يمني 500 جرام", en: "YEMENI SIDR HONEY 500G", price: 100, unit: "بالوحدة", desc: "عسل سدر يمني 500 جرام" },
+            { id: 704, category: "عسل وتمور", name: "عسل امتنان 950 جرام", en: "EMTENAN HONEY 950G", price: 44, unit: "بالوحدة", desc: "عسل امتنان 950 جرام" },
+            { id: 705, category: "عسل وتمور", name: "عسل تركي 450 جرام", en: "TURKISH HONEY 450G", price: 80, unit: "بالوحدة", desc: "عسل تركي 450 جرام" },
+            { id: 706, category: "عسل وتمور", name: "عسل يمني عصيمي 500 جرام", en: "YEMENI ASIMI HONEY 500G", price: 125, unit: "بالوحدة", desc: "عسل يمني عصيمي 500 جرام" },
+            { id: 707, category: "عسل وتمور", name: "عسل يمني دوعني 500 جرام", en: "YEMENI DOANI HONEY 500G", price: 125, unit: "بالوحدة", desc: "عسل يمني دوعني 500 جرام" },
+            { id: 708, category: "عسل وتمور", name: "بلح بركاوي", en: "BARAKAWI DATES", price: 20, unit: "بالوحدة", desc: "بلح بركاوي" },
+            { id: 709, category: "عسل وتمور", name: "بلح قنديلة", en: "QANDILA DATES", price: 20, unit: "بالوحدة", desc: "بلح قنديلة" },
+            { id: 710, category: "عسل وتمور", name: "بلح ناشف", en: "DRY DATES", price: 15, unit: "بالوحدة", desc: "بلح ناشف" },
+            { id: 711, category: "عسل وتمور", name: "دكوة سودانية", en: "SUDANESE DAKWA", price: 15, unit: "بالوحدة", desc: "دكوة سودانية" },
+            { id: 712, category: "عسل وتمور", name: "زبدة الكاجو 280 جرام", en: "CASHEW BUTTER 280G", price: 20, unit: "بالوحدة", desc: "زبدة الكاجو 280 جرام" },
+            { id: 713, category: "عسل وتمور", name: "سوسا", en: "SOUSA", price: 48, unit: "بالوحدة", desc: "سوسا" },
+            { id: 714, category: "عسل وتمور", name: "دوم", en: "DOUM", price: 48, unit: "بالوحدة", desc: "دوم" },
 
-            { id: 801, category: "مجففات وزبيب", name: "زبيب إيراني", en: "IRANIAN RAISINS", price: 20, desc: "زبيب إيراني" },
-            { id: 804, category: "مجففات وزبيب", name: "زبيب أخضر", en: "GREEN RAISINS", price: 36, desc: "زبيب أخضر" },
-            { id: 805, category: "مجففات وزبيب", name: "قراصيا", en: "PRUNES", price: 58, desc: "قراصيا فاخرة" },
-            { id: 806, category: "مجففات وزبيب", name: "قراصيا مخليه", en: "PITTED PRUNES", price: 64, desc: "قراصيا مخليه" },
-            { id: 807, category: "مجففات وزبيب", name: "مشمش مجفف", en: "DRIED APRICOT", price: 68, desc: "مشمش مجفف" },
-            { id: 808, category: "مجففات وزبيب", name: "تين تركي 500غ", en: "TURKISH FIG 500G", price: 21, desc: "تين تركي 500 جرام" },
-            { id: 809, category: "مجففات وزبيب", name: "تين تركي 400 جرام", en: "TURKISH FIG 400G", price: 17, desc: "تين تركي 400 جرام" },
-            { id: 810, category: "مجففات وزبيب", name: "تين إيراني", en: "IRANIAN FIG", price: 80, desc: "تين إيراني" },
-            { id: 811, category: "مجففات وزبيب", name: "أناناس مجفف 250 جرام", en: "DRIED PINEAPPLE 250G", price: 12, desc: "أناناس مجفف 250 جرام" },
-            { id: 812, category: "مجففات وزبيب", name: "فراولة مجففة 250 جرام", en: "DRIED STRAWBERRY 250G", price: 14, desc: "فراولة مجففة 250 جرام" },
-            { id: 813, category: "مجففات وزبيب", name: "زنجبيل مجفف 230 جرام", en: "DRIED GINGER 230G", price: 10, desc: "زنجبيل مجفف 230 جرام" },
-            { id: 814, category: "مجففات وزبيب", name: "خروب", en: "CAROB", price: 40, desc: "خروب" },
-            { id: 815, category: "مجففات وزبيب", name: "مكاديميا 500 جرام", en: "MACADAMIA 500G", price: 25, desc: "مكاديميا 500 جرام" },
-            { id: 816, category: "مجففات وزبيب", name: "مكاديميا منقشرة", en: "PEELED MACADAMIA", price: 140, desc: "مكاديميا منقشرة" },
-            { id: 817, category: "مجففات وزبيب", name: "بيكان بقشره 500 جرام", en: "PECAN 500G", price: 25, desc: "بيكان بقشره 500 جرام" },
-            { id: 818, category: "مجففات وزبيب", name: "جوزت الطيب مقشر", en: "JOZAT ALTAYEB PEELED", price: 90, desc: "جوزت الطيب مقشر" },
-            { id: 819, category: "مجففات وزبيب", name: "جوزت الطيب بالقشر", en: "JOZAT ALTAYEB SHELL", price: 40, desc: "جوزت الطيب بالقشر" },
-            { id: 820, category: "مجففات وزبيب", name: "جوزت الطيب 250 جرام", en: "JOZAT ALTAYEB 250G", price: 12, desc: "جوزت الطيب 250 جرام" }
+            { id: 801, category: "مجففات وزبيب", name: "زبيب إيراني", en: "IRANIAN RAISINS", price: 20, unit: "بالوحدة", desc: "زبيب إيراني" },
+            { id: 804, category: "مجففات وزبيب", name: "زبيب أخضر", en: "GREEN RAISINS", price: 36, unit: "بالوحدة", desc: "زبيب أخضر" },
+            { id: 805, category: "مجففات وزبيب", name: "قراصيا", en: "PRUNES", price: 58, unit: "بالوحدة", desc: "قراصيا فاخرة" },
+            { id: 806, category: "مجففات وزبيب", name: "قراصيا مخليه", en: "PITTED PRUNES", price: 64, unit: "بالوحدة", desc: "قراصيا مخليه" },
+            { id: 807, category: "مجففات وزبيب", name: "مشمش مجفف", en: "DRIED APRICOT", price: 68, unit: "بالوحدة", desc: "مشمش مجفف" },
+            { id: 808, category: "مجففات وزبيب", name: "تين تركي 500غ", en: "TURKISH FIG 500G", price: 21, unit: "بالوحدة", desc: "تين تركي 500 جرام" },
+            { id: 809, category: "مجففات وزبيب", name: "تين تركي 400 جرام", en: "TURKISH FIG 400G", price: 17, unit: "بالوحدة", desc: "تين تركي 400 جرام" },
+            { id: 810, category: "مجففات وزبيب", name: "تين إيراني", en: "IRANIAN FIG", price: 80, unit: "بالوحدة", desc: "تين إيراني" },
+            { id: 811, category: "مجففات وزبيب", name: "أناناس مجفف 250 جرام", en: "DRIED PINEAPPLE 250G", price: 12, unit: "بالوحدة", desc: "أناناس مجفف 250 جرام" },
+            { id: 812, category: "مجففات وزبيب", name: "فراولة مجففة 250 جرام", en: "DRIED STRAWBERRY 250G", price: 14, unit: "بالوحدة", desc: "فراولة مجففة 250 جرام" },
+            { id: 813, category: "مجففات وزبيب", name: "زنجبيل مجفف 230 جرام", en: "DRIED GINGER 230G", price: 10, unit: "بالوحدة", desc: "زنجبيل مجفف 230 جرام" },
+            { id: 814, category: "مجففات وزبيب", name: "خروب", en: "CAROB", price: 40, unit: "بالوحدة", desc: "خروب" },
+            { id: 815, category: "مجففات وزبيب", name: "مكاديميا 500 جرام", en: "MACADAMIA 500G", price: 25, unit: "بالوحدة", desc: "مكاديميا 500 جرام" },
+            { id: 816, category: "مجففات وزبيب", name: "مكاديميا منقشرة", en: "PEELED MACADAMIA", price: 140, unit: "بالوحدة", desc: "مكاديميا منقشرة" },
+            { id: 817, category: "مجففات وزبيب", name: "بيكان بقشره 500 جرام", en: "PECAN 500G", price: 25, unit: "بالوحدة", desc: "بيكان بقشره 500 جرام" },
+            { id: 818, category: "مجففات وزبيب", name: "جوزت الطيب مقشر", en: "JOZAT ALTAYEB PEELED", price: 90, unit: "بالوحدة", desc: "جوزت الطيب مقشر" },
+            { id: 819, category: "مجففات وزبيب", name: "جوزت الطيب بالقشر", en: "JOZAT ALTAYEB SHELL", price: 40, unit: "بالوحدة", desc: "جوزت الطيب بالقشر" },
+            { id: 820, category: "مجففات وزبيب", name: "جوزت الطيب 250 جرام", en: "JOZAT ALTAYEB 250G", price: 12, unit: "بالوحدة", desc: "جوزت الطيب 250 جرام" }
         ];
 
-        // الفروع فقط المطلوبة
         const DEFAULT_ZONES = [
             { name: "الريان الجديد - شارع الحويلة", price: 20 },
             { name: "الدوحة - خلف متحف قطر الوطني", price: 30 },
@@ -2401,7 +2468,23 @@
         let adminSelectedCat = 'ALL';
         let adminSearchQuery = '';
 
+        let itemSelectedWeight = {}; // item.id -> 'full' | 'half' | 'quarter'
+
+        function formatPrice(n) {
+            if (typeof n !== 'number' || isNaN(n)) return 0;
+            return Number(n.toFixed(2));
+        }
+
         function cleanKey(name) { return String(name).replace(/[.#$\[\]/]/g, "_"); }
+
+        function getItemUnit(item) {
+            const u = item && item.unit ? String(item.unit).trim() : "";
+            return u || "بالوحدة";
+        }
+
+        function isNoUnit(unit) {
+            return !unit || unit === "بدون وحدة";
+        }
 
         function getCategoryIcon(catName) {
             const found = categoriesList.find(c => c.name === catName);
@@ -2437,7 +2520,6 @@
             const name = (item.name || "").trim();
             const en = (item.en || "").trim();
 
-            // 1. قسم قهوة وبن: صورة القسم لجميع الأصناف ما عدا "مغات مصري"
             if (cat === "قهوة وبن") {
                 if (name === "مغات مصري" || en.toUpperCase() === "EGYPTIAN_MOGHAT") {
                     return `${IMAGES_PATH}EGYPTIAN_MOGHAT.jpg`;
@@ -2445,12 +2527,10 @@
                 return `${IMAGES_PATH}${CATEGORY_IMAGES["قهوة وبن"]}`;
             }
 
-            // 2. قسم عطارة وبهارات: صورة القسم لجميع الأصناف
             if (cat === "عطارة وبهارات") {
                 return `${IMAGES_PATH}${CATEGORY_IMAGES["عطارة وبهارات"]}`;
             }
 
-            // باقي الأقسام: صورة الصنف الخاصة به
             const base = getBaseImageName(item);
             return `${IMAGES_PATH}${base}.jpg`;
         }
@@ -2467,7 +2547,6 @@
             const name = (item.name || "").trim();
             const en = (item.en || "").trim();
 
-            // لو من قسم القهوة (غير المغات) أو العطارة والبهارات، ننتقل مباشرة للاحتياطي بدون تجربة صور فردية
             if ((cat === "قهوة وبن" && name !== "مغات مصري") || cat === "عطارة وبهارات") {
                 imgEl.onerror = null;
                 imgEl.src = generateFallbackImg(name, cat);
@@ -2535,7 +2614,10 @@
             db.ref('alneel_v4_menu').on('value', (snap) => {
                 const val = snap.val();
                 if (val && Array.isArray(val) && val.length > 0) {
-                    menuData = val;
+                    menuData = val.map(item => ({
+                        ...item,
+                        unit: getItemUnit(item)
+                    }));
                 } else if (!snap.exists()) {
                     db.ref('alneel_v4_menu').set(DEFAULT_MENU);
                 }
@@ -2643,10 +2725,15 @@
             }
         });
 
-        // ================= السلة =================
-        function getCartEntry(itemId) { return cart.find(c => c.id === itemId) || null; }
-        function getItemQtyInCart(itemId) { const e = getCartEntry(itemId); return e ? e.qty : 0; }
-        function getTotalCartCount() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+        // ================= السلة وإدارة الأوزان =================
+        function getItemQtyInCartByKey(cartKey) {
+            const e = cart.find(c => c.cartKey === cartKey);
+            return e ? e.qty : 0;
+        }
+
+        function getTotalCartCount() {
+            return cart.reduce((sum, item) => sum + item.qty, 0);
+        }
 
         function isItemAvailableNow(item) {
             if (!isGlobalStoreOpen) return false;
@@ -2654,35 +2741,104 @@
             return true;
         }
 
-        function addToCart(itemId) {
-            const item = menuData.find(m => m.id === itemId);
-            if (!item || !isItemAvailableNow(item)) return;
+        function setItemWeight(itemId, portionCode) {
+            if (!WEIGHT_PORTIONS[portionCode]) portionCode = 'full';
+            itemSelectedWeight[itemId] = portionCode;
 
-            const existing = getCartEntry(itemId);
+            const item = menuData.find(m => m.id === itemId);
+            if (!item) return;
+
+            const portion = WEIGHT_PORTIONS[portionCode];
+            const basePrice = parseFloat(item.price) || 0;
+            const computed = formatPrice(basePrice * portion.factor);
+
+            const priceNumEl = document.getElementById(`price-num-${itemId}`);
+            const unitTagEl = document.getElementById(`unit-tag-${itemId}`);
+            const pillsWrap = document.getElementById(`weight-pills-${itemId}`);
+
+            if (priceNumEl) priceNumEl.innerText = computed;
+            if (unitTagEl) {
+                unitTagEl.innerText = portion.label;
+                unitTagEl.style.display = '';
+            }
+            if (pillsWrap) {
+                pillsWrap.querySelectorAll('.weight-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-portion') === portionCode);
+                });
+            }
+        }
+
+        function pushCartEntry({ cartKey, item, name, unit, unitPrice, qty, showPopup }) {
+            const existing = cart.find(c => c.cartKey === cartKey);
             if (existing) {
-                existing.qty += 1;
-                existing.unitPrice = item.price;
-                existing.name = item.name;
-                existing.en = item.en || '';
+                existing.qty += qty;
+                existing.unitPrice = unitPrice;
+                existing.name = name;
+                existing.unit = unit;
             } else {
                 cart.push({
-                    id: item.id,
-                    name: item.name,
+                    cartKey: cartKey,
+                    itemId: item.id,
+                    name: name,
                     en: item.en || '',
                     category: item.category,
-                    unitPrice: item.price,
-                    qty: 1,
+                    unit: unit,
+                    unitPrice: unitPrice,
+                    qty: qty,
                     img: getItemImageSrc(item),
                     fallback: generateFallbackImg(item.name, item.category)
                 });
             }
 
             updateCart();
-            showAddSuccessPopup();
+            if (showPopup) showAddSuccessPopup();
         }
 
-        function decrementFromCart(itemId) {
-            const idx = cart.findIndex(c => c.id === itemId);
+        function addSelectedToCart(itemId) {
+            const item = menuData.find(m => m.id === itemId);
+            if (!item || !isItemAvailableNow(item)) return;
+
+            const unit = getItemUnit(item);
+
+            if (unit === "كيلو") {
+                const portionCode = itemSelectedWeight[itemId] || 'full';
+                const portion = WEIGHT_PORTIONS[portionCode];
+                const basePrice = parseFloat(item.price) || 0;
+                const computedPrice = formatPrice(basePrice * portion.factor);
+                const displayName = `${item.name} (${portion.label})`;
+                const cartKey = `${item.id}_${portion.code}`;
+
+                pushCartEntry({
+                    cartKey: cartKey,
+                    item: item,
+                    name: displayName,
+                    unit: portion.label,
+                    unitPrice: computedPrice,
+                    qty: 1,
+                    showPopup: true
+                });
+            } else {
+                pushCartEntry({
+                    cartKey: String(item.id),
+                    item: item,
+                    name: item.name,
+                    unit: unit,
+                    unitPrice: parseFloat(item.price) || 0,
+                    qty: 1,
+                    showPopup: true
+                });
+            }
+        }
+
+        function incrementCartItem(cartKey) {
+            const entry = cart.find(c => c.cartKey === cartKey);
+            if (!entry) return;
+            entry.qty += 1;
+            updateCart();
+        }
+
+        function decrementFromCart(cartKey) {
+            const idx = cart.findIndex(c => c.cartKey === cartKey);
             if (idx === -1) return;
 
             if (cart[idx].qty > 1) cart[idx].qty -= 1;
@@ -2691,8 +2847,8 @@
             updateCart();
         }
 
-        function removeItemFromCart(itemId) {
-            const idx = cart.findIndex(c => c.id === itemId);
+        function removeItemFromCart(cartKey) {
+            const idx = cart.findIndex(c => c.cartKey === cartKey);
             if (idx === -1) return;
             cart.splice(idx, 1);
             updateCart();
@@ -2868,6 +3024,10 @@
                 const itemKey = cleanKey(item.name);
                 const isOut = itemsStockStatus[itemKey] === 'out';
                 const isEditing = adminQuickEditId === item.id;
+                const unit = getItemUnit(item);
+
+                const unitOptionsHtml = UNIT_OPTIONS.map(u => `<option value="${u}" ${u === unit ? 'selected' : ''}>${u}</option>`).join('');
+                const priceLabel = isNoUnit(unit) ? `${item.price} ر.ق` : `${item.price} ر.ق / ${unit}`;
 
                 return `
                 <div class="adm-item-card">
@@ -2879,8 +3039,8 @@
                             <div class="adm-name">${item.name}</div>
                             <div class="adm-en">${item.en || ''}</div>
                             <div class="adm-price-line">
-                                <span class="adm-price">${item.price} ر.ق</span>
-                                <button type="button" class="adm-edit-price-btn" onclick="openQuickPriceEdit(${item.id})">✏️ تعديل السعر</button>
+                                <span class="adm-price">${priceLabel}</span>
+                                <button type="button" class="adm-edit-price-btn" onclick="openQuickPriceEdit(${item.id})">✏️ تعديل السعر / الوحدة</button>
                             </div>
                         </div>
                         <div class="adm-toggle-wrap">
@@ -2894,7 +3054,7 @@
 
                     ${isEditing ? `
                     <div class="adm-quick-edit">
-                        <div class="adm-quick-title">Quick Edit Price / تعديل السعر السريع</div>
+                        <div class="adm-quick-title">Quick Edit Price & Unit / تعديل السعر والوحدة</div>
                         <div class="adm-quick-row">
                             <div class="adm-quick-current">السعر الحالي: <b>${item.price} ر.ق</b></div>
                             <div class="adm-stepper">
@@ -2903,8 +3063,14 @@
                                 <button type="button" class="adm-step-btn" onclick="adjustQuickPrice(1)">+</button>
                             </div>
                         </div>
+                        <div class="adm-quick-row">
+                            <div class="adm-quick-current">الوحدة الحالية: <b>${unit}</b></div>
+                            <select id="quickUnitSelect" class="adm-quick-unit-select">
+                                ${unitOptionsHtml}
+                            </select>
+                        </div>
                         <div class="adm-quick-actions">
-                            <button type="button" class="adm-save-btn" onclick="saveQuickPrice(${item.id})">حفظ السعر</button>
+                            <button type="button" class="adm-save-btn" onclick="saveQuickPrice(${item.id})">حفظ</button>
                             <button type="button" class="adm-cancel-link" onclick="cancelQuickPriceEdit()">إلغاء</button>
                             <button type="button" class="adm-cancel-link" style="margin-right:auto;" onclick="openItemFullEdit(${item.id})">✏️ تعديل الاسم/التفاصيل</button>
                         </div>
@@ -2939,13 +3105,20 @@
 
         async function saveQuickPrice(itemId) {
             const inp = document.getElementById('quickPriceInput');
+            const unitSel = document.getElementById('quickUnitSelect');
             if (!inp) return;
             const newPrice = parseFloat(inp.value);
             if (isNaN(newPrice) || newPrice < 0) {
                 alert('برجاء إدخال سعر صحيح!');
                 return;
             }
-            const updated = menuData.map(i => i.id === itemId ? { ...i, price: newPrice } : i);
+            const newUnit = unitSel ? unitSel.value : 'بالوحدة';
+
+            const updated = menuData.map(i => i.id === itemId
+                ? { ...i, price: newPrice, unit: newUnit }
+                : { ...i, unit: getItemUnit(i) }
+            );
+
             await db.ref('alneel_v4_menu').set(updated);
             adminQuickEditId = null;
             renderAdminItemsUnifiedList();
@@ -2977,6 +3150,7 @@
             document.getElementById('newItemName').value = item.name;
             document.getElementById('newItemEn').value = item.en || '';
             document.getElementById('newItemPrice').value = item.price;
+            document.getElementById('newItemUnit').value = getItemUnit(item);
             document.getElementById('newItemDesc').value = item.desc || '';
             document.getElementById('itemFormModal').style.display = 'flex';
         }
@@ -2991,6 +3165,7 @@
             document.getElementById('newItemName').value = '';
             document.getElementById('newItemEn').value = '';
             document.getElementById('newItemPrice').value = '';
+            document.getElementById('newItemUnit').value = 'بدون وحدة';
             document.getElementById('newItemDesc').value = '';
         }
 
@@ -3000,6 +3175,7 @@
             const name = document.getElementById('newItemName').value.trim();
             const en = document.getElementById('newItemEn').value.trim();
             const price = parseFloat(document.getElementById('newItemPrice').value);
+            const unit = document.getElementById('newItemUnit').value || 'بدون وحدة';
             const desc = document.getElementById('newItemDesc').value.trim();
 
             if (!name || isNaN(price)) {
@@ -3012,11 +3188,11 @@
             if (editId) {
                 const idNum = parseInt(editId);
                 updatedMenu = updatedMenu.map(i => i.id === idNum ? {
-                    ...i, category, name, en: en || i.en || "", price, desc: desc || i.desc || ""
-                } : i);
+                    ...i, category, name, en: en || i.en || "", price, unit, desc: desc || i.desc || ""
+                } : { ...i, unit: getItemUnit(i) });
             } else {
                 const newId = Date.now();
-                updatedMenu.push({ id: newId, category, name, en: en || "", price, desc: desc || name });
+                updatedMenu.push({ id: newId, category, name, en: en || "", price, unit, desc: desc || name });
             }
 
             await db.ref('alneel_v4_menu').set(updatedMenu);
@@ -3176,7 +3352,10 @@
                 else if (status === 'completed') { badgeClass = 'status-completed'; statusTxt = '✅ تم التسليم'; }
                 else if (status === 'canceled') { badgeClass = 'status-canceled'; statusTxt = '❌ ملغي'; }
 
-                const itemsStr = ord.items ? ord.items.map(i => `• ${i.name} × ${i.qty || 1} = ${(i.lineTotal || ((i.unitPrice || 0) * (i.qty || 1)))} ر.ق`).join('<br>') : '';
+                const itemsStr = ord.items ? ord.items.map(i => {
+                    const u = i.unit && !isNoUnit(i.unit) ? ` ${i.unit}` : '';
+                    return `• ${i.name} × ${i.qty || 1}${u} = ${(i.lineTotal || ((i.unitPrice || 0) * (i.qty || 1)))} ر.ق`;
+                }).join('<br>') : '';
                 const chatCount = ord.chats ? Object.keys(ord.chats).length : 0;
 
                 return `
@@ -3329,6 +3508,29 @@
 
             listEl.innerHTML = filtered.map(item => {
                 const available = isItemAvailableNow(item);
+                const unit = getItemUnit(item);
+                const isKilo = unit === "كيلو";
+
+                let weightHtml = '';
+                let displayPrice = parseFloat(item.price) || 0;
+                let displayUnitLabel = isNoUnit(unit) ? '' : unit;
+                let hideUnitTag = false;
+
+                if (isKilo) {
+                    const selectedCode = itemSelectedWeight[item.id] || 'full';
+                    const portion = WEIGHT_PORTIONS[selectedCode];
+                    displayPrice = formatPrice((parseFloat(item.price) || 0) * portion.factor);
+                    displayUnitLabel = portion.label;
+
+                    weightHtml = `
+                    <div class="weight-pills-row" id="weight-pills-${item.id}">
+                        <button type="button" class="weight-pill ${selectedCode === 'full' ? 'active' : ''}" data-portion="full" onclick="setItemWeight(${item.id}, 'full')">1 كيلو</button>
+                        <button type="button" class="weight-pill ${selectedCode === 'half' ? 'active' : ''}" data-portion="half" onclick="setItemWeight(${item.id}, 'half')">نص كيلو</button>
+                        <button type="button" class="weight-pill ${selectedCode === 'quarter' ? 'active' : ''}" data-portion="quarter" onclick="setItemWeight(${item.id}, 'quarter')">ربع كيلو</button>
+                    </div>`;
+                } else if (isNoUnit(unit)) {
+                    hideUnitTag = true;
+                }
 
                 let actionHtml = '';
                 if (!available) {
@@ -3336,7 +3538,7 @@
                     if (!isGlobalStoreOpen) disabledTxt = "نفدت الكمية 🚫";
                     actionHtml = `<button type="button" class="add-btn out-of-stock-mode" disabled>${disabledTxt}</button>`;
                 } else {
-                    actionHtml = `<button type="button" class="add-btn" onclick="addToCart(${item.id})">أضف إلى السلة</button>`;
+                    actionHtml = `<button type="button" class="add-btn" onclick="addSelectedToCart(${item.id})">أضف إلى السلة</button>`;
                 }
 
                 return `
@@ -3350,11 +3552,13 @@
                         <span class="food-ingredients">${item.desc || ''}</span>
                     </div>
                     <div>
+                        ${weightHtml}
                         <div class="price-row">
                             <span class="food-price">
-                                <span class="price-num">${item.price}</span>
+                                <span class="price-num" id="price-num-${item.id}">${displayPrice}</span>
                                 <span class="price-txt">ر.ق</span>
                             </span>
+                            <span class="unit-tag" id="unit-tag-${item.id}" style="${hideUnitTag ? 'display:none;' : ''}">${displayUnitLabel}</span>
                         </div>
                         <div>
                             ${actionHtml}
@@ -3423,18 +3627,24 @@
                 container.innerHTML = cart.map(item => {
                     const lineTotal = item.unitPrice * item.qty;
                     subtotal += lineTotal;
+                    const unit = item.unit || '';
+                    const unitText = isNoUnit(unit) ? '' : ` / ${unit}`;
                     return `
                     <div class="cart-item-card">
                         <img src="${item.img}" class="cart-item-img" onerror="this.onerror=null; this.src='${item.fallback}';">
                         <div class="cart-item-info">
                             <span class="cart-item-name">${item.name}</span>
                             <div class="cart-item-meta">
-                                <span class="cart-item-qty-badge">الكمية: ${item.qty}</span>
-                                <span>${item.unitPrice} ر.ق للعبوة</span>
+                                <span class="cart-item-unit-price">${item.unitPrice} ر.ق${unitText}</span>
                             </div>
                         </div>
+                        <div class="cart-item-controls">
+                            <button type="button" class="cart-qty-btn" onclick="decrementFromCart('${item.cartKey}')">−</button>
+                            <span class="cart-qty-val">${item.qty}</span>
+                            <button type="button" class="cart-qty-btn" onclick="incrementCartItem('${item.cartKey}')">+</button>
+                        </div>
                         <div class="cart-item-line-total">${lineTotal} ر.ق</div>
-                        <button type="button" class="cart-item-remove" onclick="removeItemFromCart(${item.id})" title="حذف">✕</button>
+                        <button type="button" class="cart-item-remove" onclick="removeItemFromCart('${item.cartKey}')" title="حذف">✕</button>
                     </div>`;
                 }).join('');
             }
@@ -3476,8 +3686,9 @@
             if (orderType === 'delivery' && !a) { alert("برجاء كتابة عنوانك بالتفصيل."); return; }
 
             const orderItems = cart.map(item => ({
-                id: item.id,
+                id: item.itemId,
                 name: item.name,
+                unit: item.unit || '',
                 unitPrice: item.unitPrice,
                 qty: item.qty,
                 lineTotal: item.unitPrice * item.qty
@@ -3509,7 +3720,10 @@
             if (orderType === 'delivery') msg += `📍 *العنوان:* ${a}\n`;
             
             msg += `──────────────\n📦 *الطلبات:*\n`;
-            orderItems.forEach(i => { msg += `• ${i.name} × ${i.qty} = ${i.lineTotal} ر.ق\n`; });
+            orderItems.forEach(i => { 
+                const u = i.unit && !isNoUnit(i.unit) ? ` ${i.unit}` : '';
+                msg += `• ${i.name} × ${i.qty}${u} = ${i.lineTotal} ر.ق\n`; 
+            });
             
             if(notes) msg += `──────────────\n📝 *ملاحظات:* ${notes}\n`;
 
